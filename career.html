@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nithyalakshmi - Career</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #007bff; /* A vibrant blue for accents and main buttons */
+            --light-blue: #e3f2fd;    /* Very light blue for the background */
+            --dark-text: #212529;    /* Darker text for better contrast */
+            --medium-grey: #6c757d;  /* Updated medium grey for better professionalism */
+            --shadow-light: rgba(0, 0, 0, 0.05); /* Softer shadow */
+            --shadow-medium: rgba(0, 0, 0, 0.1); /* Slightly more pronounced shadow */
+            --card-bg: var(--light-blue); /* Light blue background for sections/cards for contrast */
+            --gradient-start: #e3f2fd; /* Light blue start for gradient */
+            --gradient-end: #c0deff;   /* Slightly darker blue end for gradient */
+        }
+
+        /* Essential for a full-height layout */
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-blue); /* Set light blue to the entire body */
+            color: var(--dark-text);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            transition: background-color 0.3s ease;
+        }
+
+        /* Navigation Bar Styling */
+        nav {
+            padding: 15px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px var(--shadow-light);
+            z-index: 1000;
+            flex-shrink: 0;
+            background-color: var(--light-blue);
+            transition: background-color 0.3s ease;
+        }
+
+        nav .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+        }
+
+        nav .logo .dot {
+            width: 10px;
+            height: 10px;
+            background-color: var(--primary-blue);
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 500;
+            transition: color 0.3s, transform 0.2s;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary-blue);
+            transition: width 0.3s ease-out;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-blue);
+        }
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .contact-btn {
+            background-color: var(--primary-blue);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s, box-shadow 0.3s, transform 0.2s;
+            box-shadow: 0 2px 5px var(--shadow-light);
+        }
+
+        .contact-btn:hover {
+            background-color: #0056b3;
+            box-shadow: 0 4px 8px var(--shadow-medium);
+            transform: translateY(-1px);
+        }
+
+        /* Main Content Section */
+        .career-section {
+            flex-grow: 1;
+            padding: 50px 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-sizing: border-box;
+            animation: fadeIn 0.5s ease-out forwards;
+            opacity: 0;
+            padding-bottom: 80px;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .career-section h2 {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .career-section h2::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            background-color: var(--primary-blue);
+            left: 25%;
+            bottom: -8px;
+            border-radius: 1.5px;
+        }
+
+        /* Professional Summary Section */
+        .professional-summary {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            border-radius: 10px;
+            box-shadow: 0 6px 15px var(--shadow-medium);
+            padding: 30px;
+            margin-bottom: 40px;
+            max-width: 800px;
+            width: 100%;
+            text-align: justify; /* Justify the text */
+            line-height: 1.8;
+            font-size: 17px;
+            color: var(--dark-text);
+            box-sizing: border-box;
+            border: 1px solid rgba(0, 123, 255, 0.15);
+        }
+
+        .professional-summary h3 {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-top: 0;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+            text-align: center; /* Center the heading */
+            width: 100%;
+        }
+        .professional-summary h3::after {
+            content: '';
+            position: absolute;
+            width: 70%;
+            height: 2px;
+            background-color: var(--primary-blue);
+            left: 15%;
+            bottom: -5px;
+            border-radius: 1px;
+        }
+        .professional-summary p {
+            margin: 0;
+            text-align: justify; /* Ensure the paragraph text is justified */
+        }
+
+        /* Career Goals Section */
+        .career-goals {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .goal-category {
+            background-color: var(--card-bg); /* Uses light blue theme for goal boxes */
+            border-radius: 10px;
+            box-shadow: 0 4px 10px var(--shadow-medium);
+            padding: 25px;
+            width: calc(50% - 15px); /* Two columns, considering gap */
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start; /* Align text to start */
+            transition: transform 0.2s ease-in-out;
+            border: 1px solid rgba(0, 123, 255, 0.1);
+        }
+
+        .goal-category:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px var(--shadow-medium);
+        }
+
+        .goal-category h3 {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-top: 0;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+            text-align: left; /* Ensure title is left-aligned */
+            width: 100%;
+        }
+        .goal-category h3::after {
+            content: '';
+            position: absolute;
+            width: 50px; /* Shorter line under title */
+            height: 2px;
+            background-color: var(--primary-blue);
+            left: 0;
+            bottom: -5px;
+            border-radius: 1px;
+        }
+
+        .goal-category ul {
+            list-style: none; /* Remove default bullet points */
+            padding: 0;
+            margin: 0;
+            width: 100%;
+        }
+
+        .goal-category ul li {
+            font-size: 16px;
+            color: var(--dark-text);
+            margin-bottom: 12px;
+            padding-left: 25px; /* Space for custom bullet */
+            position: relative;
+            line-height: 1.5;
+            text-align: justify; /* Justify list item text */
+        }
+
+        .goal-category ul li:last-child {
+            margin-bottom: 0;
+        }
+
+        .goal-category ul li::before {
+            content: "\f058"; /* Font Awesome check-circle icon */
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            color: var(--primary-blue);
+            position: absolute;
+            left: 0;
+            top: 2px; /* Adjust vertical alignment */
+            font-size: 18px;
+        }
+
+
+        /* Footer Styling */
+        .footer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 60px;
+            color: var(--medium-grey);
+            box-sizing: border-box;
+            box-shadow: 0 -2px 5px var(--shadow-light);
+            font-size: 14px;
+            flex-shrink: 0;
+            background-color: var(--light-blue);
+            transition: background-color 0.3s ease;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            nav {
+                padding: 10px 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            nav .logo {
+                margin-bottom: 10px;
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+            nav ul {
+                margin-top: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+                width: 100%;
+            }
+            nav ul li {
+                margin: 5px 10px;
+            }
+            .contact-btn {
+                margin-top: 15px;
+                width: 100%;
+                text-align: center;
+            }
+
+            .career-section {
+                padding: 30px 20px;
+            }
+            .career-section h2 {
+                font-size: 30px;
+                margin-bottom: 30px;
+            }
+
+            .professional-summary {
+                padding: 25px;
+                font-size: 16px;
+                text-align: justify; /* Keep justified on smaller screens too */
+            }
+            .professional-summary h3 {
+                font-size: 24px;
+            }
+
+            .career-goals {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .goal-category {
+                width: 90%; /* Adjust width for small screens */
+                max-width: 400px;
+                padding: 20px;
+            }
+            .goal-category h3 {
+                font-size: 20px;
+            }
+            .goal-category ul li {
+                font-size: 15px;
+                text-align: justify; /* Keep justified on smaller screens too */
+            }
+
+            .footer {
+                padding: 15px 20px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo"><span class="dot"></span>Nithyalakshmi</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="education.html">Education</a></li>
+            <li><a href="certificates.html">Certifications</a></li>
+            <li><a href="career.html">Career</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="hobbies.html">Hobbies</a></li>
+        </ul>
+        <a href="contact.html" class="contact-btn">Contact Me</a>
+    </nav>
+
+    <div class="career-section">
+        <h2>My Career Aspirations</h2>
+
+        <div class="professional-summary">
+            <h3>Professional Summary</h3>
+            <p>I am A.Nithyalakshmi, an aspiring Full Stack Developer with a strong passion for learning and growth in the tech industry. I am dedicated to continuously improving my skills in programming, problem-solving, and software development. My goal is to become a proficient full stack developer, contributing to innovative projects and excelling in a dynamic work environment.</p>
+        </div>
+
+        <div class="career-goals">
+            <div class="goal-category">
+                <h3>Short-Term Goals</h3>
+                <ul>
+                    <li>Improve my English communication skills and achieve fluency.</li>
+                    <li>Complete and successfully launch the real-time project I am currently working on.</li>
+                    <li>Learn more in-depth about Full Stack Development concepts and advanced frameworks.</li>
+                    <li>Gain practical experience by building a diverse portfolio of projects.</li>
+                </ul>
+            </div>
+
+            <div class="goal-category">
+                <h3>Long-Term Goals</h3>
+                <ul>
+                    <li>Secure a position in a reputable and innovative tech company.</li>
+                    <li>Continuously enhance my skills and stay updated with emerging technologies.</li>
+                    <li>Aspire to work for leading global companies like Google, Zoho, or similar organizations.</li>
+                    <li>Become a highly skilled and recognized Full Stack Developer.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div>
+            © 2025 A.Nithyalakshmi | All Rights Reserved
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const section = document.querySelector('.career-section');
+            if (section) {
+                section.style.opacity = '1';
+            }
+        });
+    </script>
+</body>
+</html>

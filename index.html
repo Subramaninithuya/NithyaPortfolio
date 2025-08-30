@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nithyalakshmi Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #007bff; /* A vibrant blue for accents and main buttons */
+            --light-blue: #e0f2f7;   /* Very light blue for the background */
+            --dark-text: #212529;    /* Darker text for better contrast */
+            --medium-grey: #495057;  /* For secondary text and muted elements */
+            --shadow-light: rgba(0, 0, 0, 0.08); /* Lighter shadow for general elements */
+            --shadow-medium: rgba(0, 0, 0, 0.12); /* Medium shadow for more prominent elements */
+            --button-shadow: rgba(0, 123, 255, 0.2); /* Specific shadow for primary button */
+            --button-shadow-hover: rgba(0, 123, 255, 0.3); /* Hover shadow for primary button */
+        }
+
+        /* Essential for a full-height, no-scroll main page */
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden; /* This prevents scrolling on the main page */
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-blue); /* Solid light blue background */
+            color: var(--dark-text);
+            display: flex;
+            flex-direction: column; /* Stacks children (nav, hero, footer) vertically */
+            transition: background-color 0.5s ease; /* Smooth transition for background if changed later */
+        }
+
+        /* Navigation Bar Styling */
+        nav {
+            padding: 15px 60px; /* Generous padding for a spacious look */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px var(--shadow-light); /* Soft shadow for depth */
+            z-index: 1000; /* Ensures nav is on top */
+            flex-shrink: 0; /* Prevents the nav from shrinking if space is tight */
+            transition: background-color 0.3s ease; /* Smooth transition for nav background */
+        }
+
+        nav .logo {
+            font-size: 26px; /* Larger logo text */
+            font-weight: 700;
+            color: var(--dark-text);
+            display: flex;
+            align-items: center;
+        }
+
+        nav .logo .dot {
+            width: 28px; /* Prominent dot in primary blue */
+            height: 12px;
+            background-color: var(--primary-blue);
+            border-radius: 50%;
+            margin-right: 10px;
+            animation: pulseDot 2s infinite ease-in-out; /* Subtle pulse animation */
+        }
+
+        @keyframes pulseDot {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 30px; /* Spacing between nav items */
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-text); /* Darker text for better contrast on light blue */
+            font-weight: 500;
+            transition: color 0.3s, font-weight 0.3s, transform 0.2s; /* Added transform for subtle bounce */
+            position: relative; /* For underline effect */
+            padding-bottom: 5px; /* Space for the underline */
+        }
+
+        /* Underline effect on hover for nav links */
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary-blue);
+            transition: width 0.3s ease-out;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-blue); /* Primary blue on hover */
+            font-weight: 600;
+            transform: translateY(-2px); /* Subtle lift on hover */
+        }
+        nav ul li a:hover::after {
+            width: 100%; /* Expand underline on hover */
+        }
+
+        .contact-btn {
+            background-color: var(--primary-blue);
+            color: #fff;
+            padding: 10px 20px; /* Button padding */
+            border-radius: 8px; /* Rounded corners for buttons */
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+            box-shadow: 0 4px 8px var(--button-shadow); /* Shadow specific to primary button */
+        }
+
+        .contact-btn:hover {
+            background-color: #0056b3; /* Darker blue on hover */
+            transform: translateY(-2px); /* Slight lift on hover */
+            box-shadow: 0 6px 12px var(--button-shadow-hover);
+        }
+
+        /* Hero Section Styling */
+        .hero-section {
+            display: flex;
+            justify-content: center;
+            align-items: center; /* Vertically centers content within the hero section */
+            flex-grow: 1; /* Allows hero section to fill remaining vertical space */
+            background-color: transparent; /* Background handled by body */
+            gap: 50px; /* Space between text content and image */
+            padding: 20px 60px; /* Padding for the entire section */
+            box-sizing: border-box; /* Ensures padding is included in height calculation */
+        }
+
+        .hero-content {
+            flex: 1; /* Allows text content to take available horizontal space */
+            max-width: 600px; /* Limits text width for readability */
+            text-align: left;
+            animation: fadeInSlideIn 1s ease-out forwards; /* Fade in and slide in animation */
+            opacity: 0; /* Start invisible for animation */
+            transform: translateX(-20px); /* Start slightly left for animation */
+        }
+
+        @keyframes fadeInSlideIn {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-size: 52px; /* Large, impactful heading */
+            font-weight: 700;
+            margin-bottom: 25px;
+            line-height: 1.2; /* Improves readability of multi-line headings */
+            color: var(--dark-text);
+        }
+
+        .hero-content h1 .typed-text {
+            color: var(--primary-blue); /* Typed text in primary blue */
+        }
+
+        .typed-cursor {
+            color: var(--primary-blue);
+            animation: blink 1s step-end infinite; /* Blinking cursor animation */
+        }
+
+        @keyframes blink {
+            from, to { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .hero-content p {
+            font-size: 19px; /* Comfortable reading size for paragraph */
+            line-height: 1.7; /* Increased line height for readability */
+            color: var(--dark-text); /* Darker text for better contrast on light blue */
+            margin-bottom: 40px; /* Space below paragraph before buttons */
+        }
+
+        .hero-buttons .btn {
+            padding: 12px 30px; /* Larger button padding */
+            border-radius: 8px; /* Rounded corners */
+            text-decoration: none;
+            font-weight: 600; /* Bolder button text */
+            display: inline-block;
+            margin-right: 20px; /* Space between buttons */
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* General button shadow */
+        }
+
+        .btn-download {
+            background-color: var(--primary-blue);
+            color: #fff;
+            box-shadow: 0 4px 8px var(--button-shadow);
+        }
+
+        .btn-download:hover {
+            background-color: #0056b3;
+            transform: translateY(-3px); /* More pronounced lift on hover */
+            box-shadow: 0 6px 12px var(--button-shadow-hover);
+        }
+
+        .btn-contact {
+            background-color: #fff;
+            color: var(--primary-blue);
+            border: 1px solid var(--primary-blue); /* Border matching primary blue */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); /* Softer shadow for secondary button */
+        }
+
+        .btn-contact:hover {
+            background-color: #e3f2fd; /* Very light blue background on hover */
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-image {
+            width: 450px; /* Fixed width for consistent image size */
+            height: 550px; /* Fixed height for image container */
+            flex-shrink: 0; /* Prevents image from shrinking */
+            position: relative;
+            background-color: #fff; /* White background for the image container */
+            border-radius: 12px; /* Rounded corners for the image card */
+            box-shadow: 0 10px 25px var(--shadow-medium); /* Prominent shadow to make image pop */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; /* Ensures image doesn't overflow its rounded container */
+            animation: fadeInScaleUp 1s ease-out forwards; /* Fade in and scale up animation */
+            opacity: 0; /* Start invisible for animation */
+            transform: scale(0.95); /* Start slightly smaller for animation */
+            animation-delay: 0.2s; /* Slight delay for image animation */
+        }
+
+        @keyframes fadeInScaleUp {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures image covers the area without distortion */
+            object-position: center top; /* Focuses on the top part of the image */
+            border-radius: 10px; /* Slightly smaller border-radius for inner visual padding */
+            transform: scale(1.05); /* Slight zoom-in for engaging look */
+            transition: transform 0.3s ease-in-out;
+        }
+        .hero-image:hover img {
+            transform: scale(1.02); /* Slight zoom-out on hover */
+        }
+
+        /* Footer Styling */
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 60px;
+            color: var(--dark-text); /* Darker text for better contrast on light blue */
+            box-sizing: border-box;
+            box-shadow: 0 -4px 10px var(--shadow-light); /* Shadow above the footer */
+            font-size: 15px;
+            flex-shrink: 0; /* Prevents footer from shrinking */
+            transition: background-color 0.3s ease; /* Smooth transition for footer background */
+        }
+
+        .footer-icons a {
+            text-decoration: none;
+            color: var(--dark-text); /* Darker text for better contrast on light blue */
+            margin-left: 20px; /* Spacing between social icons */
+            font-size: 26px; /* Larger icons */
+            transition: color 0.3s, transform 0.2s;
+        }
+
+        .footer-icons a:hover {
+            color: var(--primary-blue); /* Primary blue on icon hover */
+            transform: translateY(-2px); /* Slight lift on hover */
+        }
+
+        .footer-icons img {
+            width: 28px; /* Ensures image icons are consistently sized */
+            height: 28px;
+            filter: grayscale(100%); /* Desaturates icons by default */
+            transition: filter 0.3s; /* Smooth transition for grayscale effect */
+        }
+
+        .footer-icons a:hover img {
+            filter: grayscale(0%); /* Colorizes icons on hover */
+        }
+
+        /* Responsive adjustments for NO SCROLL layout */
+        /* These media queries try to keep the content within the viewport */
+        @media (max-width: 1200px) {
+            .hero-content h1 {
+                font-size: 48px;
+            }
+            .hero-content p {
+                font-size: 18px;
+            }
+            .hero-image {
+                width: 400px;
+                height: 500px;
+            }
+            .hero-section {
+                padding: 15px 40px; /* Reduce padding slightly */
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-section {
+                flex-direction: column; /* Stack content vertically on smaller screens */
+                text-align: center;
+                padding: 30px 40px; /* More top/bottom padding to fit */
+                justify-content: flex-start; /* Align to top to save vertical space */
+                overflow-y: auto; /* IMPORTANT: Allow scrolling within hero section if content overflows on small screens */
+            }
+            .hero-content {
+                width: 100%;
+                padding-right: 0;
+                margin-bottom: 20px; /* Reduced margin */
+                max-width: unset; /* Remove max-width to use full available space */
+            }
+            .hero-image {
+                width: 300px; /* Make image smaller */
+                height: 400px;
+                margin: 0 auto 20px auto; /* Centered with margin-bottom */
+            }
+            nav {
+                padding: 10px 30px;
+                flex-wrap: wrap; /* Allow nav items to wrap */
+            }
+            nav ul {
+                flex-basis: 100%; /* Make links take full width on smaller screens */
+                justify-content: center;
+                margin-top: 15px;
+            }
+            nav ul li {
+                margin: 0 15px;
+            }
+            .contact-btn {
+                margin-top: 15px;
+            }
+            .hero-content h1 {
+                font-size: 38px;
+            }
+            .hero-content p {
+                font-size: 16px;
+            }
+            .hero-buttons .btn {
+                padding: 10px 20px;
+                margin-right: 10px;
+            }
+            .footer {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px 30px;
+            }
+            .footer-icons {
+                margin-top: 15px;
+            }
+            .footer-icons a {
+                margin: 0 10px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none; /* Hide navigation links for very small screens (hamburger menu typically used here) */
+            }
+            .contact-btn {
+                order: 1; /* Adjust order if other elements are shown */
+            }
+            .hero-content h1 {
+                font-size: 32px;
+            }
+            .hero-image {
+                width: 250px; /* Even smaller image */
+                height: 350px;
+            }
+            .hero-section {
+                padding: 20px 20px; /* Even less padding */
+            }
+        }
+
+        /* Specific adjustments for screens with limited height (e.g., laptops with small screens) */
+        @media (max-height: 700px) {
+            .hero-content h1 {
+                font-size: 42px;
+                margin-bottom: 15px;
+            }
+            .hero-content p {
+                font-size: 17px;
+                margin-bottom: 25px;
+            }
+            .hero-image {
+                width: 380px;
+                height: 480px;
+            }
+            .hero-buttons .btn {
+                padding: 10px 25px;
+            }
+        }
+
+        @media (max-height: 600px) { /* Further adjust for very short screens */
+            .hero-section {
+                padding: 10px 60px;
+            }
+            .hero-content h1 {
+                font-size: 36px;
+            }
+            .hero-content p {
+                font-size: 16px;
+                margin-bottom: 15px;
+            }
+            .hero-image {
+                width: 320px;
+                height: 400px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo"><span class="dot"></span>Nithyalakshmi</div>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="education.html">Education</a></li>
+            <li><a href="certificates.html">Certifications</a></li>
+            <li><a href="career.html">Career</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="hobbies.html">Hobbies</a></li>
+        </ul>
+        <a href="contact.html" class="contact-btn">Contact Me</a>
+    </nav>
+
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1>I'm Nithyalakshmi and I'm a <br><span id="typed-text" class="typed-text"></span><span class="typed-cursor">|</span></h1>
+            <p>As a dedicated Full Stack Developer, I transform innovative web concepts into seamless, high-performance digital experiences. My passion lies in building visually striking and highly functional solutions that captivate users.</p>
+            <div class="hero-buttons">
+                <a href="resume3.pdf" class="btn btn-download">Resume</a>
+                <a href="contact.html" class="btn btn-contact">Contact Me</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="image.jpg" alt="Nithyalakshmi">
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div>
+            © 2025 A.Nithyalakshmi | All Rights Reserved
+        </div>
+        <div class="footer-icons">
+            <a href="https://www.instagram.com" target="_blank" title="Instagram">
+                <img src="https://img.icons8.com/material-outlined/24/000000/instagram-new--v1.png" alt="Instagram">
+            </a>
+            <a href="https://github.com/Subramaninithuya?tab=repositories" target="_blank" title="GitHub">
+                <img src="https://img.icons8.com/material-outlined/24/000000/github.png" alt="GitHub">
+            </a>
+            <a href="https://www.linkedin.com/in/nithya-lakshmi-subramani-6a00b4372/" target="_blank" title="LinkedIn">
+                <img src="https://img.icons8.com/material-outlined/24/000000/linkedin--v1.png" alt="LinkedIn">
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        const typedTextSpan = document.getElementById('typed-text');
+        const profession = "Full Stack Developer";
+        let charIndex = 0;
+
+        function type() {
+            if (charIndex < profession.length) {
+                typedTextSpan.textContent += profession.charAt(charIndex);
+                charIndex++;
+                setTimeout(type, 100);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            type();
+        });
+    </script>
+</body>
+</html>

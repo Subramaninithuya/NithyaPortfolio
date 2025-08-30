@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nithyalakshmi - Projects</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #007bff; /* A vibrant blue for accents and main buttons */
+            --light-blue: #e3f2fd;    /* Very light blue for the background */
+            --dark-text: #212529;    /* Darker text for better contrast */
+            --medium-grey: #6c757d;  /* Updated medium grey for better professionalism */
+            --shadow-light: rgba(0, 0, 0, 0.05); /* Softer shadow */
+            --shadow-medium: rgba(0, 0, 0, 0.1); /* Slightly more pronounced shadow */
+            --card-bg: var(--light-blue); /* Light blue background for cards */
+        }
+
+        /* Essential for a full-height layout */
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-blue);
+            color: var(--dark-text);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            transition: background-color 0.3s ease;
+        }
+
+        /* Navigation Bar Styling */
+        nav {
+            padding: 15px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px var(--shadow-light);
+            z-index: 1000;
+            flex-shrink: 0;
+            background-color: var(--light-blue);
+            transition: background-color 0.3s ease;
+        }
+
+        nav .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+        }
+
+        nav .logo .dot {
+            width: 10px;
+            height: 10px;
+            background-color: var(--primary-blue);
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 500;
+            transition: color 0.3s, transform 0.2s;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary-blue);
+            transition: width 0.3s ease-out;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-blue);
+        }
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .contact-btn {
+            background-color: var(--primary-blue);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s, box-shadow 0.3s, transform 0.2s;
+            box-shadow: 0 2px 5px var(--shadow-light);
+        }
+
+        .contact-btn:hover {
+            background-color: #0056b3;
+            box-shadow: 0 4px 8px var(--shadow-medium);
+            transform: translateY(-1px);
+        }
+
+        /* Projects Section */
+        .projects-section {
+            flex-grow: 1;
+            padding: 50px 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-sizing: border-box;
+            animation: fadeIn 0.5s ease-out forwards;
+            opacity: 0;
+            padding-bottom: 80px;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .projects-section h2 {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .projects-section h2::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            background-color: var(--primary-blue);
+            left: 25%;
+            bottom: -8px;
+            border-radius: 1.5px;
+        }
+
+        /* Project Container */
+        .project-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            width: 100%;
+            max-width: 1200px; /* Increased max-width to accommodate more cards */
+        }
+
+        /* Project Card Styling */
+        .project-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 4px 10px var(--shadow-medium);
+            padding: 25px;
+            width: calc(33.333% - 20px); /* 3 cards per row with gap */
+            min-width: 280px; /* Minimum width to prevent cards from getting too small */
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.2s ease-in-out;
+            border: 1px solid rgba(0, 123, 255, 0.1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px var(--shadow-medium);
+        }
+
+        .project-card h3 {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .project-card .project-media {
+            width: 100%;
+            height: 180px; /* Fixed height for consistent media display */
+            overflow: hidden;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 5px var(--shadow-light);
+        }
+
+        .project-card .project-media video,
+        .project-card .project-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Cover ensures the video/image fills the space */
+            display: block;
+        }
+
+        .project-card p {
+            font-size: 15px;
+            color: var(--dark-text);
+            text-align: justify;
+            margin-bottom: 20px;
+            flex-grow: 1; /* Allows text to take up available space */
+        }
+
+        .view-project-btn {
+            background-color: var(--primary-blue);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s, box-shadow 0.3s, transform 0.2s;
+            box-shadow: 0 2px 5px var(--shadow-light);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: auto; /* Pushes the button to the bottom */
+            cursor: pointer; /* Indicate it's clickable */
+        }
+
+        .view-project-btn:hover {
+            background-color: #0056b3;
+            box-shadow: 0 4px 8px var(--shadow-medium);
+            transform: translateY(-1px);
+        }
+
+        /* Video Modal Styles */
+        .video-modal-overlay {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 1000; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgba(0,0,0,0.9); /* Black w/ opacity */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .video-modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .video-modal-content {
+            position: relative;
+            background-color: #fefefe;
+            margin: auto; /* Center vertically and horizontally */
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            max-width: 90%;
+            max-height: 90%;
+            width: auto;
+            height: auto;
+        }
+
+        .video-modal-content video {
+            width: 100%;
+            height: auto;
+            max-height: 80vh; /* Max height to fit within viewport */
+            display: block;
+        }
+
+        .close-button {
+            color: #aaa;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1001; /* Ensure close button is above video */
+            background: none;
+            border: none;
+            padding: 0;
+            line-height: 1;
+            color: #fff; /* White color for contrast on dark overlay */
+        }
+
+        .close-button:hover,
+        .close-button:focus {
+            color: #f44336; /* Red on hover */
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+
+        /* Footer Styling */
+        .footer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 60px;
+            color: var(--medium-grey);
+            box-sizing: border-box;
+            box-shadow: 0 -2px 5px var(--shadow-light);
+            font-size: 14px;
+            flex-shrink: 0;
+            background-color: var(--light-blue);
+            transition: background-color 0.3s ease;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .project-card {
+                width: calc(50% - 20px); /* 2 cards per row on medium screens */
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 10px 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            nav .logo {
+                margin-bottom: 10px;
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+            nav ul {
+                margin-top: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+                width: 100%;
+            }
+            nav ul li {
+                margin: 5px 10px;
+            }
+            .contact-btn {
+                margin-top: 15px;
+                width: 100%;
+                text-align: center;
+            }
+
+            .projects-section {
+                padding: 30px 20px;
+            }
+            .projects-section h2 {
+                font-size: 30px;
+                margin-bottom: 30px;
+            }
+
+            .project-card {
+                width: 90%; /* Single card per row on small screens */
+                max-width: 400px;
+            }
+            .project-card .project-media {
+                height: 200px; /* Adjust video/image preview height */
+            }
+
+            .footer {
+                padding: 15px 20px;
+                font-size: 13px;
+            }
+
+            .video-modal-content {
+                padding: 15px;
+            }
+            .close-button {
+                font-size: 30px;
+                top: 5px;
+                right: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo"><span class="dot"></span>Nithyalakshmi</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="education.html">Education</a></li>
+            <li><a href="certificates.html">Certifications</a></li>
+            <li><a href="career.html">Career</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="hobbies.html">Hobbies</a></li>
+        </ul>
+        <a href="contact.html" class="contact-btn">Contact Me</a>
+    </nav>
+
+    <div class="projects-section">
+        <h2>My Projects</h2>
+        
+
+        <div class="project-container">
+            
+            <div class="project-card">
+                <h3>Simple Calculater Game</h3>
+                 <div class="project-media">
+                    <img src="project6.jpg" alt="Project Six Placeholder">
+                    
+                    
+                </div>
+                <p>My first project is this calculator game. I learned by making this project. I used HTML, CSS, and JavaScript for it.</p>
+                <a href="project6.jpg" class="view-project-btn">
+                    <i class="fas fa-external-link-alt"></i> View Project
+                </a>
+            </div>
+            <div class="project-card">
+                <h3>	Digital Clock with Theme Switcher</h3>
+                <div class="project-media">
+                    <img src="proj1.png" alt="Project Six Placeholder">
+                    
+                    
+                </div>
+                <p>  My second project is a Digital Clock with a Theme Switcher, built using HTML, CSS, and JavaScript, which lets users easily change between themes.</p>
+                <a href="proj1.png" class="view-project-btn">
+                    <i class="fas fa-external-link-alt"></i> View Project
+                </a>
+            </div>
+            <div class="project-card">
+                <h3>Background Image Remover
+                </h3>
+                <div class="project-media">
+                    <img src="project7.jpg" alt="Project Six Placeholder">
+                    
+                    
+                </div>
+                <p>This My Background Image Removerproject built using Django, which makes it easy to remove the background from images.</p>
+                <a href="project7.jpg" class="view-project-btn">
+                    <i class="fas fa-external-link-alt"></i> View Project
+                </a>
+            </div>
+             <div class="project-card">
+                <h3>Chatbot</h3>
+                <div class="project-media">
+                    <img src="project8.jpg" alt="Project Six Placeholder">
+                    
+                    
+                </div>
+                <p> This is my Chatbot Project built using AI, designed to answer questions, provide quick information, and interact with users in a smart and friendly way.</p>
+                <a href="project8.jpg" class="view-project-btn">
+                    <i class="fas fa-external-link-alt"></i> View Project
+                </a>
+            </div>
+            
+             <div class="project-card">
+                <h3>House Prize prediction</h3>
+                <div class="project-media">
+                    <img src="project2.jpg" alt="Project Eight Placeholder">
+                </div>
+                <p>This My is a House Price Prediction system built using Machine Learning, which estimates the price of a house based on its features.</p>
+                <a href="project2.jpg" class="view-project-btn">
+                    <i class="fas fa-external-link-alt"></i> View Project
+                </a>
+            </div>
+            <div class="project-card">
+                <h3>TNPSC Smartprep</h3>
+                <div class="project-media">
+                    <img src="project3.jpg" alt="Project Eight Placeholder">
+                </div>
+                <p>This my is TNPSC SmartPrep project, built using React for the frontend and Firebase for the database, designed to help people prepare for the TNPSC exam.</p>
+                <a href="project3.jpg" class="view-project-btn">
+                    <i class="fas fa-external-link-alt"></i> View Project
+                </a>
+            </div>
+            <div class="project-card">
+                <h3>Learning Block</h3>
+                <div class="project-media">
+                    <img src="project9.jpg" alt="Project Six Placeholder">
+                    
+                    
+                </div>
+                <p>My project is Learning Blocks, built using React for the frontend and Firebase for the database. It is useful for students learning through the cloud and helps them study effectively. I developed this during my internship and deployed it on Firebase at todolistdemo-452815.firebaseapp.com.</p>
+                 <a href="project9.jpg" class="view-project-btn">
+                    <i class="fas fa-external-link-alt"></i> View Project
+                </a>
+            </div>
+             <div class="project-card">
+                <h3>HeartGuard</h3>
+                <div class="project-media">
+                    <img src="project10.jpg" alt="Project Six Placeholder">
+                    
+                    
+                </div>
+                <p>My project HeartGuard is a health application that helps patients check if they might have heart disease using two methods—by entering heart-related health values or by uploading a CT scan for analysis. It is built with React for the frontend, Flask for the backend, and machine learning models for predictions. Patients can view their past prediction results in a history section, and the application also includes an AI-powered chatbot to answer heart-related questions.</p>
+                <a href="project10.jpg" class="view-project-btn">
+                    <i class="fas fa-external-link-alt"></i> View Project
+                </a>
+            </div>
+
+            <div class="project-card">
+                <h3>Docnur Project</h3>
+                <div class="project-media">
+                    <img src="project11.jpg" alt="Project Six Placeholder">
+                    
+                    
+                </div>
+                <p>DocNur is a web application developed with a React frontend and Django backend, using Firebase for authentication and storage. It is specially designed for the medical world and aims to connect doctors, nurses, and patients in a professional platform similar to LinkedIn. The project helps medical professionals share updates, communicate, and collaborate more effectively. I recently deployed this project, and it can be very useful for hospitals and healthcare communities to stay connected and informed.</p>
+                <a href="project11.jpg" class="view-project-btn">
+                    <i class="fas fa-external-link-alt"></i> View Project
+                </a>
+            </div>
+
+           
+
+            <div class="project-card">
+                <h3>My Portfolio</h3>
+                <div class="project-media">
+                    <img src="project4.jpg" alt="Project Nine Placeholder">
+                </div>
+                <p>This is my personal profile page, carefully built using HTML, CSS, and JavaScript to showcase who I am and what I do. It has a clean, responsive design with interactive elements—like animated sections, a project gallery, and a skills bar—so visitors can quickly see my strengths and recent work. I used creativity in layout and visuals to make the page welcoming and easy to navigate, and included contact details and links to my projects so anyone can explore my work or get in touch.</p>
+                <a href="project4.jpg" class="view-project-btn">
+                    <i class="fas fa-external-link-alt"></i> View Project
+                </a>
+            </div>
+
+            <div class="project-card">
+                <h3>TodolistApplication</h3>
+                <div class="project-media">
+                    <img src="project13.jpg" alt="Project Ten Placeholder">
+                </div>
+                <p>I am building a To-Do List application as my internship task using React for the frontend and Django for the backend. The application will start with a register page, followed by a login page, and it will also include a forgot password option. After logging in, the user will be taken to the task page, where they can add new tasks, edit existing ones, delete tasks, and mark them as completed.
+
+
+</p>
+                <a href="project13.jpg" class="view-project-btn">
+                    <i class="fas fa-external-link-alt"></i> View Project
+                </a>
+            </div>
+
+            
+
+            
+
+        </div>
+    </div>
+
+    <div id="videoModal" class="video-modal-overlay">
+        <button class="close-button">&times;</button>
+        <div class="video-modal-content">
+            <video id="modalVideoPlayer" controls playsinline>
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div>
+            © 2025 A.Nithyalakshmi | All Rights Reserved
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const projectsSection = document.querySelector('.projects-section');
+            if (projectsSection) {
+                projectsSection.style.opacity = '1';
+            }
+
+            // Get the modal elements
+            const videoModal = document.getElementById('videoModal');
+            const closeButton = document.querySelector('.close-button');
+            const modalVideoPlayer = document.getElementById('modalVideoPlayer');
+
+            // Get all buttons that open the video modal
+            const openVideoButtons = document.querySelectorAll('.open-video-modal');
+
+            openVideoButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const videoSrc = button.getAttribute('data-video-src');
+                    if (videoSrc) {
+                        modalVideoPlayer.src = videoSrc;
+                        videoModal.classList.add('active');
+                        modalVideoPlayer.play(); // Auto-play the video when opened
+                    }
+                });
+            });
+
+            // When the user clicks on <span> (x), close the modal
+            closeButton.addEventListener('click', () => {
+                videoModal.classList.remove('active');
+                modalVideoPlayer.pause(); // Pause the video when modal closes
+                modalVideoPlayer.currentTime = 0; // Reset video to start
+                modalVideoPlayer.src = ""; // Clear source to prevent background loading
+            });
+
+            // When the user clicks anywhere outside of the modal content, close it
+            videoModal.addEventListener('click', (event) => {
+                if (event.target === videoModal) {
+                    videoModal.classList.remove('active');
+                    modalVideoPlayer.pause(); // Pause the video
+                    modalVideoPlayer.currentTime = 0; // Reset video to start
+                    modalVideoPlayer.src = ""; // Clear source
+                }
+            });
+        });
+    </script>
+</body>
+</html>

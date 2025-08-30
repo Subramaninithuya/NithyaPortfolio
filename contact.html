@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nithyalakshmi - Contact Me</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #007bff; /* A vibrant blue for accents and main buttons */
+            --light-blue: #e3f2fd;    /* Very light blue for the background */
+            --dark-text: #212529;    /* Darker text for better contrast */
+            --medium-grey: #6c757d;  /* Updated medium grey for better professionalism */
+            --shadow-light: rgba(0, 0, 0, 0.05); /* Softer shadow */
+            --shadow-medium: rgba(0, 0, 0, 0.1); /* Slightly more pronounced shadow */
+            --card-bg: var(--light-blue); /* Light blue background for cards */
+            --form-field-bg: #f8f9fa; /* Light background for form fields */
+            --form-border: #ced4da; /* Border color for form fields */
+        }
+
+        /* Essential for a full-height layout */
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-blue); /* Changed to light blue */
+            color: var(--dark-text);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            transition: background-color 0.3s ease;
+        }
+
+        /* Navigation Bar Styling */
+        nav {
+            padding: 15px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px var(--shadow-light);
+            z-index: 1000;
+            flex-shrink: 0;
+            background-color: var(--light-blue);
+            transition: background-color 0.3s ease;
+        }
+
+        nav .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+        }
+
+        nav .logo .dot {
+            width: 10px;
+            height: 10px;
+            background-color: var(--primary-blue);
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 500;
+            transition: color 0.3s, transform 0.2s;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary-blue);
+            transition: width 0.3s ease-out;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-blue);
+        }
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .contact-btn {
+            background-color: var(--primary-blue);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s, box-shadow 0.3s, transform 0.2s;
+            box-shadow: 0 2px 5px var(--shadow-light);
+        }
+
+        .contact-btn:hover {
+            background-color: #0056b3;
+            box-shadow: 0 4px 8px var(--shadow-medium);
+            transform: translateY(-1px);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+            box-sizing: border-box;
+            animation: fadeIn 0.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .contact-content {
+            display: flex;
+            background-color: #fff; /* White background for the main card */
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            overflow: hidden; /* Ensures rounded corners are applied */
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .contact-info {
+            flex: 1;
+            padding: 40px;
+            background-color: var(--card-bg); /* Light blue background for info side */
+            border-right: 1px solid rgba(0, 0, 0, 0.05); /* Subtle separator */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 17px;
+            color: var(--dark-text);
+        }
+
+        .contact-info-item i {
+            font-size: 28px;
+            color: var(--primary-blue);
+            margin-right: 20px;
+            width: 40px; /* Fixed width for icon to align text */
+            text-align: center;
+        }
+
+        .contact-info-item strong {
+            display: block;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 5px;
+        }
+        .contact-info-item span {
+            display: block;
+        }
+        .contact-info-item a {
+            color: var(--dark-text);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .contact-info-item a:hover {
+            color: var(--primary-blue);
+        }
+
+
+        .contact-form-container {
+            flex: 1;
+            padding: 40px;
+            background-color: #fff; /* White background for form side */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-form-container h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 30px;
+            position: relative;
+            text-align: center;
+        }
+
+        .contact-form-container h2::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-blue);
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -8px;
+            border-radius: 1.5px;
+        }
+
+        .contact-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .contact-form label {
+            display: block;
+            font-size: 15px;
+            color: var(--medium-grey);
+            margin-bottom: 8px;
+            text-align: left;
+        }
+
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--form-border);
+            border-radius: 5px;
+            font-size: 16px;
+            color: var(--dark-text);
+            background-color: var(--form-field-bg);
+            box-sizing: border-box; /* Include padding and border in the element's total width and height */
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .contact-form input[type="text"]:focus,
+        .contact-form input[type="email"]:focus,
+        .contact-form textarea:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+            outline: none;
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .contact-form button {
+            background-color: var(--primary-blue);
+            color: #fff;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 17px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s, box-shadow 0.3s, transform 0.2s;
+            box-shadow: 0 2px 5px var(--shadow-light);
+            width: auto; /* Allow button to size based on content */
+            display: block; /* Make it block to use margin auto for centering */
+            margin: 0 auto; /* Center the button */
+        }
+
+        .contact-form button:hover {
+            background-color: #0056b3;
+            box-shadow: 0 4px 8px var(--shadow-medium);
+            transform: translateY(-1px);
+        }
+
+        /* Footer Styling */
+        .footer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 60px;
+            color: var(--medium-grey);
+            box-sizing: border-box;
+            box-shadow: 0 -2px 5px var(--shadow-light);
+            font-size: 14px;
+            flex-shrink: 0;
+            background-color: var(--light-blue);
+            transition: background-color 0.3s ease;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            nav {
+                padding: 10px 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            nav .logo {
+                margin-bottom: 10px;
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+            nav ul {
+                margin-top: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+                width: 100%;
+            }
+            nav ul li {
+                margin: 5px 10px;
+            }
+            .contact-btn {
+                margin-top: 15px;
+                width: 100%;
+                text-align: center;
+            }
+
+            .contact-section {
+                padding: 30px 15px;
+            }
+            .contact-content {
+                flex-direction: column; /* Stack contact info and form on small screens */
+                margin: 0 10px;
+            }
+            .contact-info, .contact-form-container {
+                padding: 30px;
+            }
+            .contact-info-item {
+                font-size: 16px;
+                margin-bottom: 20px;
+            }
+            .contact-info-item i {
+                font-size: 24px;
+                margin-right: 15px;
+            }
+            .contact-form-container h2 {
+                font-size: 24px;
+                margin-bottom: 25px;
+            }
+            .footer {
+                padding: 15px 20px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo"><span class="dot"></span>Nithyalakshmi</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="education.html">Education</a></li>
+            <li><a href="certificates.html">Certifications</a></li>
+            <li><a href="career.html">Career</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="hobbies.html">Hobbies</a></li>
+            <li><a href="contact.html">Contact Me</a></li>
+        </ul>
+        <a href="contact.html" class="contact-btn">Contact Me</a>
+    </nav>
+
+    <div class="contact-section">
+        <div class="contact-content">
+            <div class="contact-info">
+                <div class="contact-info-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>E-mail</strong>
+                        <span><a href="mailto:nithyalaxmi07@gmail.com">nithyalaxmi07@gmail.com</a></span>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <strong>Phone</strong>
+                        <span><a href="tel:+919123554501">+91 9123554501</a></span>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <div>
+                        <strong>WhatsApp</strong>
+                        <span><a href="https://wa.me/919344589302" target="_blank">+91 9344589302</a></span>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Address</strong>
+                        <span>Daldurai Bungalow street,</span>
+                        <span>Kovilpatti-628501</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-container">
+                <h2>Contact Me</h2>
+                <form action="https://formsubmit.co/nithyalaxmi07@gmail.com" method="POST" class="contact-form">
+
+    <input type="hidden" name="_captcha" value="false">
+
+
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit">Submit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div>
+            © 2025 A.Nithyalakshmi | All Rights Reserved
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const section = document.querySelector('.contact-section');
+            if (section) {
+                section.style.opacity = '1';
+            }
+        });
+    </script>
+</body>
+</html>

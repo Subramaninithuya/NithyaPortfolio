@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nithyalakshmi - Certifications</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #007bff; /* A vibrant blue for accents and main buttons */
+            --light-blue: #e3f2fd;    /* Very light blue for the background */
+            --dark-text: #212529;    /* Darker text for better contrast */
+            --medium-grey: #6c757d;  /* Updated medium grey for better professionalism */
+            --shadow-light: rgba(0, 0, 0, 0.05); /* Softer shadow */
+            --shadow-medium: rgba(0, 0, 0, 0.1); /* Slightly more pronounced shadow */
+            --card-bg: var(--light-blue); /* Light blue background for cards */
+        }
+
+        /* Essential for a full-height layout */
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-blue);
+            color: var(--dark-text);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            transition: background-color 0.3s ease;
+        }
+
+        /* Navigation Bar Styling */
+        nav {
+            padding: 15px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px var(--shadow-light);
+            z-index: 1000;
+            flex-shrink: 0;
+            background-color: var(--light-blue);
+            transition: background-color 0.3s ease;
+        }
+
+        nav .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+        }
+
+        nav .logo .dot {
+            width: 10px;
+            height: 10px;
+            background-color: var(--primary-blue);
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 500;
+            transition: color 0.3s, transform 0.2s;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary-blue);
+            transition: width 0.3s ease-out;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-blue);
+        }
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .contact-btn {
+            background-color: var(--primary-blue);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s, box-shadow 0.3s, transform 0.2s;
+            box-shadow: 0 2px 5px var(--shadow-light);
+        }
+
+        .contact-btn:hover {
+            background-color: #0056b3;
+            box-shadow: 0 4px 8px var(--shadow-medium);
+            transform: translateY(-1px);
+        }
+
+        /* Section Styling */
+        .certificates-section {
+            flex-grow: 1;
+            padding: 50px 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-sizing: border-box;
+            animation: fadeIn 0.5s ease-out forwards;
+            opacity: 0;
+            padding-bottom: 80px;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .certificates-section h2 {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .certificates-section h2::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            background-color: var(--primary-blue);
+            left: 25%;
+            bottom: -8px;
+            border-radius: 1.5px;
+        }
+
+        /* Container for certificate cards */
+        .certificate-container {
+            display: flex;
+            flex-direction: row; /* Arrange cards in a row */
+            flex-wrap: wrap; /* Allow cards to wrap to the next line */
+            justify-content: center; /* Center cards horizontally */
+            gap: 25px; /* Spacing between cards */
+            width: 100%;
+            max-width: 950px; /* Adjust max-width as needed for 3 cards per row */
+            margin-top: 20px;
+        }
+
+        /* Certificate Card Styling */
+        .certificate-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 4px 10px var(--shadow-medium);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            text-align: center;
+            width: 280px; /* Fixed width for consistency */
+            height: auto; /* Adjust height based on content */
+            min-height: 250px; /* Minimum height to make cards consistent */
+            transition: transform 0.2s ease-in-out;
+            border: 1px solid rgba(0, 123, 255, 0.1);
+        }
+
+        .certificate-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px var(--shadow-medium);
+        }
+
+        .certificate-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .certificate-card .certificate-img-preview {
+            width: 180px; /* Fixed width for the square preview */
+            height: 180px; /* Fixed height for the square preview */
+            overflow: hidden;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px var(--shadow-light);
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .certificate-card .certificate-img-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Use 'contain' to show the whole image without cropping */
+            display: block;
+        }
+
+        .view-certificate-btn {
+            background-color: var(--primary-blue);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s, box-shadow 0.3s, transform 0.2s;
+            box-shadow: 0 2px 5px var(--shadow-light);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: auto; /* Pushes the button to the bottom */
+        }
+
+        .view-certificate-btn:hover {
+            background-color: #0056b3;
+            box-shadow: 0 4px 8px var(--shadow-medium);
+            transform: translateY(-1px);
+        }
+
+        /* Footer Styling */
+        .footer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 60px;
+            color: var(--medium-grey);
+            box-sizing: border-box;
+            box-shadow: 0 -2px 5px var(--shadow-light);
+            font-size: 14px;
+            flex-shrink: 0;
+            background-color: var(--light-blue);
+            transition: background-color 0.3s ease;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            nav {
+                padding: 10px 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            nav .logo {
+                margin-bottom: 10px;
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+            nav ul {
+                margin-top: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+                width: 100%;
+            }
+            nav ul li {
+                margin: 5px 10px;
+            }
+            .contact-btn {
+                margin-top: 15px;
+                width: 100%;
+                text-align: center;
+            }
+
+            .certificates-section {
+                padding: 30px 20px;
+            }
+            .certificates-section h2 {
+                font-size: 30px;
+                margin-bottom: 30px;
+            }
+
+            .certificate-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            .certificate-card {
+                width: 80%; /* Adjust width for small screens */
+                max-width: 300px;
+            }
+            .certificate-card .certificate-img-preview {
+                width: 150px; /* Adjust preview image size for small screens */
+                height: 150px;
+            }
+
+            .footer {
+                padding: 15px 20px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo"><span class="dot"></span>Nithyalakshmi</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="education.html">Education</a></li>
+            <li><a href="certificates.html">Certifications</a></li> <li><a href="career.html">Career</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="hobbies.html">Hobbies</a></li>
+        </ul>
+        <a href="contact.html" class="contact-btn">Contact Me</a>
+    </nav>
+
+    <div class="certificates-section">
+        <h2>My Certifications</h2>
+        <div class="certificate-container">
+            <div class="certificate-card">
+                <h3>Avaami Internship Certificate</h3>
+                <div class="certificate-img-preview">
+                    <img src="cert1.jpg" alt="Avaami Internship Certificate Preview">
+                </div>
+                <a href="cert1.jpg" target="_blank" class="view-certificate-btn">
+                    <i class="fas fa-eye"></i> View Certificate
+                </a>
+            </div>
+
+            <div class="certificate-card">
+                <h3>Academic Excellence Certificate</h3>
+                <div class="certificate-img-preview">
+                    <img src="cert2.jpg" alt="Academic Excellence Certificate Preview">
+                </div>
+                <a href="cert2.jpg" target="_blank" class="view-certificate-btn">
+                    <i class="fas fa-eye"></i> View Certificate
+                </a>
+            </div>
+
+            <div class="certificate-card">
+                <h3>PPT Presentation Certificate</h3>
+                <div class="certificate-img-preview">
+                    <img src="cert3.jpg" alt="PPT Presentation Certificate Preview">
+                </div>
+                <a href="cert3.jpg" target="_blank" class="view-certificate-btn">
+                    <i class="fas fa-eye"></i> View Certificate
+                </a>
+            </div>
+
+            <div class="certificate-card">
+                <h3>English Junior Typewriting Certificate</h3>
+                <div class="certificate-img-preview">
+                    <img src="cert4.jpg" alt="English Junior Typewriting Certificate Preview">
+                </div>
+                <a href="cert4.jpg" target="_blank" class="view-certificate-btn">
+                    <i class="fas fa-eye"></i> View Certificate
+                </a>
+            </div>
+
+            <div class="certificate-card">
+                <h3>English Higher Typewriting Certificate</h3>
+                <div class="certificate-img-preview">
+                    <img src="cert5.jpg" alt="English Higher Typewriting Certificate Preview">
+                </div>
+                <a href="cert5.jpg" target="_blank" class="view-certificate-btn">
+                    <i class="fas fa-eye"></i> View Certificate
+                </a>
+            </div>
+
+            <div class="certificate-card">
+                <h3>MongoDB Certificate</h3>
+                <div class="certificate-img-preview">
+                    <img src="cert6.jpg" alt="MongoDB Certificate Preview">
+                </div>
+                <a href="cert6.jpg" target="_blank" class="view-certificate-btn">
+                    <i class="fas fa-eye"></i> View Certificate
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div>
+            © 2025 A.Nithyalakshmi | All Rights Reserved
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const section = document.querySelector('.certificates-section');
+            if (section) {
+                section.style.opacity = '1';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nithyalakshmi - My Skills</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #007bff; /* A vibrant blue for accents and main buttons */
+            --light-blue: #e3f2fd;    /* Very light blue for the background */
+            --dark-text: #212529;    /* Darker text for better contrast */
+            --medium-grey: #6c757d;  /* Updated medium grey for better professionalism */
+            --shadow-light: rgba(0, 0, 0, 0.05); /* Softer shadow */
+            --shadow-medium: rgba(0, 0, 0, 0.1); /* Slightly more pronounced shadow */
+            --card-bg: #ffffff; /* White background for skill cards - not used for skill boxes now */
+            --progress-bar-bg: #f0f0f0; /* Light grey background for progress bar track */
+            --progress-bar-color: var(--primary-blue); /* Consistent progress bar color */
+        }
+
+        /* Essential for a full-height layout */
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh; /* Use min-height for scrollable pages */
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-blue); /* Set light blue to the entire body */
+            color: var(--dark-text);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto; /* Enable vertical scrolling */
+            transition: background-color 0.3s ease;
+        }
+
+        /* Navigation Bar Styling */
+        nav {
+            padding: 15px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px var(--shadow-light); /* More subtle shadow */
+            z-index: 1000;
+            flex-shrink: 0;
+            background-color: var(--light-blue); /* Changed to light blue */
+            transition: background-color 0.3s ease;
+        }
+
+        nav .logo {
+            font-size: 28px; /* Slightly larger logo */
+            font-weight: 700;
+            color: var(--primary-blue); /* Primary blue logo */
+            display: flex;
+            align-items: center;
+        }
+
+        nav .logo .dot {
+            width: 10px;
+            height: 10px;
+            background-color: var(--primary-blue);
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 25px; /* Adjusted spacing */
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 500;
+            transition: color 0.3s, transform 0.2s;
+            padding: 8px 0; /* Adjust padding */
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary-blue);
+            transition: width 0.3s ease-out;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-blue);
+        }
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .contact-btn {
+            background-color: var(--primary-blue);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px; /* Less rounded buttons */
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s, box-shadow 0.3s, transform 0.2s;
+            box-shadow: 0 2px 5px var(--shadow-light);
+        }
+
+        .contact-btn:hover {
+            background-color: #0056b3;
+            box-shadow: 0 4px 8px var(--shadow-medium);
+            transform: translateY(-1px);
+        }
+
+        /* Skills Section Specific Styling */
+        .skills-section {
+            flex-grow: 1;
+            padding: 50px 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-sizing: border-box;
+            animation: fadeIn 0.5s ease-out forwards;
+            opacity: 0;
+            padding-bottom: 80px; /* Add some padding at the bottom */
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .skills-section h2 {
+            font-size: 36px; /* Slightly smaller main heading */
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .skills-section h2::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            background-color: var(--primary-blue);
+            left: 25%;
+            bottom: -8px;
+            border-radius: 1.5px;
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); /* More flexible grid */
+            gap: 30px;
+            width: 100%;
+            max-width: 1200px;
+            margin-top: 20px;
+        }
+
+        .skills-column {
+            background-color: var(--light-blue); /* Changed to light blue theme for the boxes */
+            border-radius: 8px; /* Less rounded cards */
+            box-shadow: 0 4px 10px var(--shadow-medium);
+            padding: 25px;
+            text-align: left; /* Align text in cards to the left */
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .skills-column:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px var(--shadow-medium);
+        }
+
+        .skills-column h3 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--dark-text);
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee; /* Lighter border */
+            padding-bottom: 10px;
+        }
+
+        .skill-item {
+            margin-bottom: 20px;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center; /* Vertically align name and level */
+            margin-bottom: 5px;
+        }
+
+        .skill-name {
+            font-weight: 500;
+            font-size: 16px;
+            color: var(--dark-text);
+            display: flex;
+            align-items: center;
+        }
+
+        /* Font Awesome icon styling */
+        .skill-name .fa, .skill-name .fab, .skill-name .fas {
+            font-size: 20px; /* Adjust size for Font Awesome icons */
+            margin-right: 8px;
+            color: var(--primary-blue); /* Give icons a consistent color */
+        }
+
+        .skill-level {
+            font-weight: 500;
+            color: var(--primary-blue); /* Emphasize skill level */
+            font-size: 16px;
+        }
+
+        .skill-description {
+            font-size: 14px;
+            color: var(--medium-grey);
+            margin-top: 3px;
+        }
+
+        .progress-bar-container {
+            background-color: var(--progress-bar-bg);
+            border-radius: 3px;
+            height: 8px; /* Slightly thinner progress bars */
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--primary-blue);
+            border-radius: 3px;
+            width: 0;
+            transition: width 1s ease-out;
+        }
+
+        .skill-frameworks {
+            font-size: 13px;
+            color: var(--medium-grey);
+            margin-top: 3px;
+            font-style: italic;
+        }
+
+        /* Footer Styling */
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            color: var(--medium-grey);
+            box-sizing: border-box;
+            box-shadow: 0 -2px 5px var(--shadow-light); /* More subtle footer shadow */
+            font-size: 14px;
+            flex-shrink: 0;
+            background-color: var(--light-blue); /* Changed to light blue */
+            transition: background-color 0.3s ease;
+        }
+
+        .footer-icons a {
+            text-decoration: none;
+            color: var(--medium-grey);
+            margin-left: 15px;
+            font-size: 20px;
+            transition: color 0.3s, transform 0.2s;
+        }
+
+        .footer-icons a:hover {
+            color: var(--primary-blue);
+            transform: translateY(-1px);
+        }
+
+        /* Font Awesome specific styling for footer icons */
+        .footer-icons .fab, .footer-icons .fas {
+            font-size: 20px;
+            color: var(--medium-grey); /* Keep footer icons subtle */
+            transition: color 0.3s;
+        }
+
+        .footer-icons a:hover .fab, .footer-icons a:hover .fas {
+            color: var(--primary-blue); /* Change color on hover */
+        }
+
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            nav {
+                padding: 10px 20px;
+            }
+            nav ul {
+                margin-top: 10px;
+            }
+            nav ul li {
+                margin-left: 15px;
+            }
+            .contact-btn {
+                padding: 8px 15px;
+                font-size: 14px;
+            }
+            .skills-section {
+                padding: 30px 20px;
+            }
+            .skills-section h2 {
+                font-size: 30px;
+                margin-bottom: 30px;
+            }
+            .skills-container {
+                grid-template-columns: 1fr; /* Single column on smaller screens */
+                gap: 20px;
+            }
+            .skills-column {
+                padding: 20px;
+            }
+            .skill-name {
+                font-size: 15px;
+            }
+            .skill-level {
+                font-size: 15px;
+            }
+            .footer {
+                padding: 15px 20px;
+                font-size: 13px;
+            }
+            .footer-icons a {
+                margin-left: 10px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo"><span class="dot"></span>Nithyalakshmi</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="education.html">Education</a></li>
+            <li><a href="certificates.html">Certifications</a></li>
+            <li><a href="career.html">Career</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="hobbies.html">Hobbies</a></li>
+        </ul>
+        <a href="contact.html" class="contact-btn">Contact Me</a>
+    </nav>
+
+    <div class="skills-section">
+        <h2>My Skills</h2>
+        <div class="skills-container">
+            <div class="skills-column">
+                <h3>Technical Skills</h3>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name"><i class="fab fa-html5"></i>HTML</span>
+                        <span class="skill-level">80%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 80%;"></div>
+                    </div>
+                    <span class="skill-description">Forms, Semantic Markup, Structures</span>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name"><i class="fab fa-css3-alt"></i>CSS</span>
+                        <span class="skill-level">80%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 80%;"></div>
+                    </div>
+                    <span class="skill-description">Layout Design, Animations</span>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name"><i class="fab fa-js"></i>JavaScript</span>
+                        <span class="skill-level">70%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 70%;"></div>
+                    </div>
+                    <span class="skill-description">DOM Manipulation, Event Handling</span>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name"><i class="fab fa-react"></i>React</span>
+                        <span class="skill-level">90%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 90%;"></div>
+                    </div>
+                    <span class="skill-description">Component-Based UI, State Management</span>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name"><i class="fab fa-python"></i>Python</span>
+                        <span class="skill-level">78%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 78%;"></div>
+                    </div>
+                    <span class="skill-description">Programming and Logical Thinking</span>
+                    <span class="skill-frameworks">Django (85%), Flask (75%)</span>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name"><i class="fas fa-database"></i>Firebase</span> <span class="skill-level">92%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 92%;"></div>
+                    </div>
+                    <span class="skill-description">Realtime Database, Authentication, Hosting</span>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name"><i class="fab fa-php"></i>PHP</span>
+                        <span class="skill-level">60%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 60%;"></div>
+                    </div>
+                    <span class="skill-description">Server-side Scripting</span>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name"><i class="fas fa-database"></i>MySQL Database</span>
+                        <span class="skill-level">75%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 75%;"></div>
+                    </div>
+                    <span class="skill-description">Database Design and Management</span>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name"><i class="fas fa-cogs"></i>CMS</span> <span class="skill-level">60%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 60%;"></div>
+                    </div>
+                    <span class="skill-description">Content Management Systems</span>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name"><i class="fas fa-brain"></i>Machine Learning</span> <span class="skill-level">45%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 45%;"></div>
+                    </div>
+                    <span class="skill-description">Basics and Model Understanding</span>
+                </div>
+
+            </div>
+
+            <div class="skills-column">
+                <h3>Professional Skills</h3>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name"><i class="fas fa-comments"></i>Communication</span>
+                        <span class="skill-level">40%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 50%;"></div>
+                    </div>
+                    <span class="skill-description">Clear Messaging, Active Listening</span>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name"><i class="fas fa-users"></i>Teamwork</span>
+                        <span class="skill-level">75%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 75%;"></div>
+                    </div>
+                    <span class="skill-description">Collaboration, Conflict Resolution</span>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name"><i class="fas fa-tasks"></i>Management</span>
+                        <span class="skill-level">60%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 60%;"></div>
+                    </div>
+                    <span class="skill-description">Task Delegation, Time Management</span>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name"><i class="fas fa-lightbulb"></i>Creativity</span>
+                        <span class="skill-level">65%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 65%;"></div>
+                    </div>
+                    <span class="skill-description">Innovative Solutions, Brainstorming</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div>
+            © 2025 A.Nithyalakshmi | All Rights Reserved
+        </div>
+        <div class="footer-icons">
+            <a href="https://www.instagram.com" target="_blank" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://github.com" target="_blank" title="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="https://www.linkedin.com" target="_blank" title="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const progressBars = document.querySelectorAll('.progress-bar');
+            progressBars.forEach(bar => {
+                const initialWidth = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = initialWidth;
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>

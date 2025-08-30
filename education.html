@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nithyalakshmi - Education</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #007bff; /* A vibrant blue for accents and main buttons */
+            --light-blue: #e3f2fd;    /* Very light blue for the background */
+            --dark-text: #212529;    /* Darker text for better contrast */
+            --medium-grey: #6c757d;  /* Updated medium grey for better professionalism */
+            --shadow-light: rgba(0, 0, 0, 0.05); /* Softer shadow */
+            --shadow-medium: rgba(0, 0, 0, 0.1); /* Slightly more pronounced shadow */
+            --card-bg: var(--light-blue); /* Light blue background for education cards and marksheet cards */
+        }
+
+        /* Essential for a full-height layout */
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh; /* Use min-height for scrollable pages */
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-blue); /* Set light blue to the entire body */
+            color: var(--dark-text);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto; /* Enable vertical scrolling */
+            transition: background-color 0.3s ease;
+        }
+
+        /* Navigation Bar Styling */
+        nav {
+            padding: 15px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px var(--shadow-light); /* More subtle shadow */
+            z-index: 1000;
+            flex-shrink: 0;
+            background-color: var(--light-blue); /* Consistent with body */
+            transition: background-color 0.3s ease;
+        }
+
+        nav .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+        }
+
+        nav .logo .dot {
+            width: 10px;
+            height: 10px;
+            background-color: var(--primary-blue);
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 500;
+            transition: color 0.3s, transform 0.2s;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary-blue);
+            transition: width 0.3s ease-out;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-blue);
+        }
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .contact-btn {
+            background-color: var(--primary-blue);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s, box-shadow 0.3s, transform 0.2s;
+            box-shadow: 0 2px 5px var(--shadow-light);
+        }
+
+        .contact-btn:hover {
+            background-color: #0056b3;
+            box-shadow: 0 4px 8px var(--shadow-medium);
+            transform: translateY(-1px);
+        }
+
+        /* Section Styling (Education and Marksheets) */
+        .education-section, .marksheet-section {
+            flex-grow: 1;
+            padding: 50px 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-sizing: border-box;
+            animation: fadeIn 0.5s ease-out forwards;
+            opacity: 0;
+            padding-bottom: 80px; /* Add some padding at the bottom */
+        }
+        .marksheet-section {
+            padding-top: 20px; /* Adjust top padding for marksheet section */
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .education-section h2, .marksheet-section h2 {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .education-section h2::after, .marksheet-section h2::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            background-color: var(--primary-blue);
+            left: 25%;
+            bottom: -8px;
+            border-radius: 1.5px;
+        }
+
+        /* Container for cards (Education and Marksheets) */
+        .education-container, .marksheet-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px; /* Spacing between cards */
+            width: 100%;
+            max-width: 900px; /* Max width for content */
+            margin-top: 20px;
+        }
+        .marksheet-container {
+            flex-direction: row; /* Arrange marksheet cards in a row */
+            flex-wrap: wrap; /* Allow cards to wrap to the next line */
+            justify-content: center; /* Center cards horizontally */
+            gap: 25px; /* Spacing between marksheet cards */
+            margin-bottom: 50px; /* Space before footer */
+        }
+
+        /* Card Styling (Education and Marksheets) */
+        .education-card, .marksheet-card {
+            background-color: var(--card-bg); /* Now uses light blue */
+            border-radius: 8px;
+            box-shadow: 0 4px 10px var(--shadow-medium);
+            padding: 25px;
+            display: flex;
+            gap: 20px; /* Spacing between content elements */
+            align-items: center; /* Vertically align items in the card */
+            transition: transform 0.2s ease-in-out;
+            border: 1px solid rgba(0, 123, 255, 0.1); /* A very subtle border for definition */
+        }
+
+        .marksheet-card {
+            flex-direction: column; /* Stack title, image and button vertically */
+            justify-content: flex-start; /* Align content to the top */
+            width: 280px; /* Slightly increased width for image */
+            padding: 20px;
+            text-align: center;
+            height: auto; /* Allow height to adjust based on content */
+            min-height: 220px; /* Minimum height to make cards consistent */
+        }
+
+
+        .education-card:hover, .marksheet-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px var(--shadow-medium);
+        }
+
+        /* Image Containers for Education Cards */
+        .education-card .image-container {
+            flex-shrink: 0;
+            width: 150px;
+            height: 100px;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px var(--shadow-light);
+        }
+
+        .education-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Info sections for Education Cards */
+        .education-info {
+            flex-grow: 1;
+        }
+        .education-info h3 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+        .education-info h4 {
+            font-size: 18px;
+            color: var(--dark-text);
+            margin-top: 0;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        .education-info p {
+            font-size: 15px;
+            color: var(--medium-grey);
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        /* Styling for Marksheet Cards */
+        .marksheet-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .marksheet-card .marksheet-img-preview {
+            width: 150px; /* Set a fixed width for the square */
+            height: 150px; /* Set the height equal to the width for a square */
+            overflow: hidden;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px var(--shadow-light);
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .marksheet-card .marksheet-img-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Use 'contain' to show the whole image without cropping, 'cover' to fill and crop */
+            display: block;
+        }
+
+        .view-marksheet-btn {
+            background-color: var(--primary-blue);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s, box-shadow 0.3s, transform 0.2s;
+            box-shadow: 0 2px 5px var(--shadow-light);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .view-marksheet-btn:hover {
+            background-color: #0056b3;
+            box-shadow: 0 4px 8px var(--shadow-medium);
+            transform: translateY(-1px);
+        }
+
+        /* Footer Styling */
+        .footer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 60px;
+            color: var(--medium-grey);
+            box-sizing: border-box;
+            box-shadow: 0 -2px 5px var(--shadow-light);
+            font-size: 14px;
+            flex-shrink: 0;
+            background-color: var(--light-blue);
+            transition: background-color 0.3s ease;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            nav {
+                padding: 10px 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            nav .logo {
+                margin-bottom: 10px;
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+            nav ul {
+                margin-top: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+                width: 100%;
+            }
+            nav ul li {
+                margin: 5px 10px;
+            }
+            .contact-btn {
+                margin-top: 15px;
+                width: 100%;
+                text-align: center;
+            }
+
+            .education-section, .marksheet-section {
+                padding: 30px 20px;
+            }
+            .education-section h2, .marksheet-section h2 {
+                font-size: 30px;
+                margin-bottom: 30px;
+            }
+            .education-container {
+                gap: 25px;
+            }
+            .education-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 20px;
+            }
+            .education-card .image-container {
+                width: 120px;
+                height: 80px;
+                margin-bottom: 15px;
+            }
+            .education-info h3 {
+                font-size: 20px;
+            }
+            .education-info h4 {
+                font-size: 16px;
+            }
+            .education-info p {
+                font-size: 14px;
+            }
+
+            .marksheet-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            .marksheet-card {
+                width: 80%; /* Adjust width for small screens */
+                max-width: 300px;
+            }
+            .marksheet-card .marksheet-img-preview {
+                width: 120px; /* Make it square for smaller screens */
+                height: 120px;
+            }
+
+            .footer {
+                padding: 15px 20px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo"><span class="dot"></span>Nithyalakshmi</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="education.html">Education</a></li>
+            <li><a href="certificates.html">Certifications</a></li>
+            <li><a href="career.html">Career</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="hobbies.html">Hobbies</a></li>
+        </ul>
+        <a href="contact.html" class="contact-btn">Contact Me</a>
+    </nav>
+
+    <div class="education-section">
+        <h2>My Education</h2>
+        <div class="education-container">
+            <div class="education-card">
+                <div class="image-container">
+                    <img src="pic1.jpg" alt="College Image">
+                </div>
+                <div class="education-info">
+                    <h3>Bachelor of Computer Applications (BCA)</h3>
+                    <h4>G.Venkateswamy Naidu College, Kovilpatti</h4>
+                    <p>2023 - 2026 (Expected)</p>
+                    <p>Currently pursuing my Bachelor's degree, focusing on core computer application concepts, programming, and software development.</p>
+                </div>
+            </div>
+
+            <div class="education-card">
+                <div class="image-container">
+                    <img src="pic2.jpg" alt="School Image">
+                </div>
+                <div class="education-info">
+                    <h3>Higher Secondary & Secondary Education</h3>
+                    <h4>Girls Higher Secondary School, Kovilpatti</h4>
+                    <p>2008 - 2023</p>
+                    <p>Completed my secondary and higher secondary education at Girls Higher Secondary School. In my Higher Secondary (11th & 12th standards), I specialized in **Commerce with Computer Science**, building a strong foundation in analytical thinking, business concepts, and computational principles.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="marksheet-section">
+        <h2>My Marksheets</h2>
+        <div class="marksheet-container">
+            <div class="marksheet-card">
+                <h3>11th Marksheet</h3>
+                <div class="marksheet-img-preview">
+                    <img src="mark1.jpg" alt="11th Marksheet Preview">
+                </div>
+                <a href="mark1.jpg" target="_blank" class="view-marksheet-btn">
+                    <i class="fas fa-eye"></i> View Marksheet
+                </a>
+            </div>
+            <div class="marksheet-card">
+                <h3>12th Marksheet</h3>
+                <div class="marksheet-img-preview">
+                    <img src="mark2.jpg" alt="12th Marksheet Preview">
+                </div>
+                <a href="mark2.jpg" target="_blank" class="view-marksheet-btn">
+                    <i class="fas fa-eye"></i> View Marksheet
+                </a>
+            </div>
+            <div class="marksheet-card">
+                <h3>College 1st Sem Marksheet</h3>
+                <div class="marksheet-img-preview">
+                    <img src="mark3.jpg" alt="College 1st Sem Marksheet Preview">
+                </div>
+                <a href="mark3.jpg" target="_blank" class="view-marksheet-btn">
+                    <i class="fas fa-eye"></i> View Marksheet
+                </a>
+            </div>
+            <div class="marksheet-card">
+                <h3>College 2nd Sem Marksheet</h3>
+                <div class="marksheet-img-preview">
+                    <img src="mark4.jpg" alt="College 2nd Sem Marksheet Preview">
+                </div>
+                <a href="mark4.jpg" target="_blank" class="view-marksheet-btn">
+                    <i class="fas fa-eye"></i> View Marksheet
+                </a>
+            </div>
+            <div class="marksheet-card">
+                <h3>College 3rd Sem Marksheet</h3>
+                <div class="marksheet-img-preview">
+                    <img src="mark5.jpg" alt="College 3rd Sem Marksheet Preview">
+                </div>
+                <a href="mark5.jpg" target="_blank" class="view-marksheet-btn">
+                    <i class="fas fa-eye"></i> View Marksheet
+                </a>
+            </div>
+            <div class="marksheet-card">
+                <h3>College 4th Sem Marksheet</h3>
+                <div class="marksheet-img-preview">
+                    <img src="mark6.jpg" alt="College 4th Sem Marksheet Preview">
+                </div>
+                <a href="mark6.jpg" target="_blank" class="view-marksheet-btn">
+                    <i class="fas fa-eye"></i> View Marksheet
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div>
+            © 2025 A.Nithyalakshmi | All Rights Reserved
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.education-section, .marksheet-section');
+            sections.forEach(section => {
+                section.style.opacity = '1';
+            });
+        });
+    </script>
+</body>
+</html>
